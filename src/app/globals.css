@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f1f4f1;
+  --color-sheet: #ffffff;
+  --color-ink: #11231c;
+  --color-muted: #4c5f56;
+  --color-rule: #cdd7d0;
+  --color-control: #7b8d84;
+  --color-save: #0b7a4b;
+  --color-save-soft: #dcefe4;
+  --color-over: #b8341a;
+  --color-over-soft: #fbe6e0;
+  --color-check: #7a5200;
+  --color-check-soft: #fdf0cf;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-save);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-save-soft);
+  }
+}
+
+@layer components {
+  .display {
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-control);
+    border-radius: 4px;
+    background: var(--color-sheet);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-over);
+    box-shadow: inset 0 0 0 1px var(--color-over);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 4px;
+    padding: 0.5rem 1.1rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+  .btn:hover {
+    background: var(--color-save-soft);
+  }
+  .btn-primary {
+    border-color: var(--color-save);
+    background: var(--color-save);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    border-color: #075c38;
+    background: #075c38;
+  }
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .struck {
+    text-decoration: line-through;
+    text-decoration-color: var(--color-over);
+    text-decoration-thickness: 0.09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
