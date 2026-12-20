@@ -165,6 +165,13 @@ describe("honesty", () => {
     expect(only(report).steps).toEqual([]);
   });
 
+  it("shows what is left of the saving if frontier work has to stay frontier", () => {
+    const dropped = run([busyOpus]);
+    expect(dropped.annualSavingsKeepingFrontier).toBeGreaterThan(0);
+    expect(dropped.annualSavingsKeepingFrontier).toBeLessThan(dropped.annualSavings);
+    expect(run([{ ...busyOpus, quality: "frontier" }]).annualSavingsKeepingFrontier).toBeNull();
+  });
+
   it("never reports a negative saving", () => {
     for (const quality of ["frontier", "good_enough", "cheapest"] as const)
       for (const modelId of ["gpt-4o-mini", "mistral-5-nano", "groq-gpt-oss-20b", "deepseek-flash"])

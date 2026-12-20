@@ -73,6 +73,11 @@ export interface Report {
   optionalRoutingMonthly: number;
   /** 20% off whatever is left after every other lever. Never included in `monthlySavings`. */
   committedCapacityMonthly: number;
+  /**
+   * Annual savings if no line may drop from frontier to a lower tier, or null when the
+   * recommendation doesn't lower any. Shown beside the headline so the trade is visible.
+   */
+  annualSavingsKeepingFrontier: number | null;
   verdict: Verdict;
 }
 

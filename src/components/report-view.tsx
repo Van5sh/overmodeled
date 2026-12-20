@@ -30,14 +30,26 @@ function Headline({ report }: { report: Report }) {
       </h1>
       <dl className="mt-8 grid max-w-2xl grid-cols-2 gap-x-8 border-t-2 border-ink pt-4">
         <div>
-          <dt>Monthly spend today</dt>
+          <dt>Monthly, today</dt>
           <dd className="struck display mt-1 text-3xl sm:text-5xl">{usd(report.currentMonthly)}</dd>
         </div>
         <div>
-          <dt>Optimised monthly spend</dt>
+          <dt>Monthly, optimised</dt>
           <dd className="display mt-1 text-3xl sm:text-5xl">{usd(report.optimisedMonthly)}</dd>
         </div>
       </dl>
+      {report.annualSavingsKeepingFrontier !== null && (
+        <p className="mt-6 max-w-prose">
+          This moves some work from a frontier model to a strong one, as you said you&apos;d accept. Keep every frontier workload on a frontier model and you
+          {report.annualSavingsKeepingFrontier >= 1 ? (
+            <>
+              &apos;d still save <strong>{usd(report.annualSavingsKeepingFrontier)} a year</strong>.
+            </>
+          ) : (
+            <> wouldn&apos;t save anything.</>
+          )}
+        </p>
+      )}
     </>
   );
 }

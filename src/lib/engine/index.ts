@@ -91,6 +91,14 @@ function analyseLine(ctx: Context): LineResult {
   };
 }
 
+const dropsFromFrontier = ({ line, recommendedModelId }: LineResult) =>
+  tierOf(line.modelId, line.task) === 3 && tierOf(recommendedModelId, line.task) < 3;
+
+function annualSavingsKeepingFrontier(lines: LineResult[], allowed: Context["allowed"], date: string): number | null {
+  if (!lines.some(dropsFromFrontier)) return null;
+  return 12 * sum(lines, (l) => (dropsFromFrontier(l) ? analyseLine({ line: { ...l.line, quality: "frontier" }, allowed, date }).savings : l.savings));
+}
+
 const sum = <T>(items: T[], pick: (item: T) => number): number => items.reduce((total, item) => total + pick(item), 0);
 
 /** Turns a workload into a full report. Pure: same workload and date, same numbers. */
@@ -114,6 +122,7 @@ export function analyse(workload: Workload, date: string): Report {
     levers,
     optionalRoutingMonthly: sum(lines, (l) => (l.routing && !l.routing.counted ? l.routing.savings : 0)),
     committedCapacityMonthly: optimisedMonthly * COMMITTED_DISCOUNT,
+    annualSavingsKeepingFrontier: annualSavingsKeepingFrontier(lines, allowed, date),
     verdict: monthlySavings > LARGE_SAVING_USD ? "large" : monthlySavings < SMALL_SAVING_USD ? "small" : "moderate",
   };
 }

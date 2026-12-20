@@ -29,7 +29,7 @@ export default function Methodology() {
         <h2 id="prices" className="text-2xl font-bold">
           Prices per 1M tokens
         </h2>
-        <div className={`${scroller} mt-4`} tabIndex={0} role="region" aria-labelledby="prices">
+        <div className={`${scroller} mt-4`} tabIndex={0} role="region" aria-label="Price table">
           <table className="w-full min-w-[42rem]">
             <thead>
               <tr>
@@ -79,7 +79,7 @@ export default function Methodology() {
         <p className="mt-2 max-w-prose">
           &ldquo;Unproven&rdquo; means no public score clears our minimum, so we never recommend the model for that task. Follow a model&apos;s name to its scores.
         </p>
-        <div className={`${scroller} mt-4`} tabIndex={0} role="region" aria-labelledby="tiers">
+        <div className={`${scroller} mt-4`} tabIndex={0} role="region" aria-label="Tier table">
           <table className="w-full min-w-[52rem]">
             <thead>
               <tr>
