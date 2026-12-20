@@ -1,6 +1,6 @@
 /**
  * Writes PRICING_SOURCES.md and MODEL_TIERS.md from the catalogue the engine runs on.
- * tests/docs.test.ts fails if the committed files differ, so the docs cannot drift from the code.
+ * tests/docs.test.ts fails if files in the repository root differ from the code.
  */
 import { writeFileSync } from "node:fs";
 import { modelTiersDoc, pricingSourcesDoc } from "./data-docs";
