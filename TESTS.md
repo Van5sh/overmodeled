@@ -1,6 +1,6 @@
 # Tests
 
-57 automated tests. They need no network, database or API key. Three of them check generated documents and are skipped when those files aren't in the repository.
+57 automated tests. They need no network, database or API key.
 
 ```bash
 npm install

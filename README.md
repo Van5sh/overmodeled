@@ -26,7 +26,7 @@ Without `DATABASE_URL`, development uses an embedded Postgres stored in `.data/`
 
 ```bash
 npm run lint && npm run typecheck && npm test   # what CI runs
-npm run docs:data                               # write the price and tier tables as markdown
+npm run docs:data                               # rebuild PRICING_SOURCES.md and MODEL_TIERS.md
 npm run eval:intake                             # test the intake prompt on the real API (needs a key)
 ```
 
@@ -65,5 +65,7 @@ Copy `.env.example` to `.env.local`.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | [GTM.md](GTM.md) |
 | [TESTS.md](TESTS.md) | [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) |
-| | [METRICS.md](METRICS.md) |
-| | [LANDING_COPY.md](LANDING_COPY.md) |
+| [PRICING_SOURCES.md](PRICING_SOURCES.md) | [METRICS.md](METRICS.md) |
+| [MODEL_TIERS.md](MODEL_TIERS.md) | [LANDING_COPY.md](LANDING_COPY.md) |
+| [PROMPTS.md](PROMPTS.md) | [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) |
+| [BUILD_LOG.md](BUILD_LOG.md) | [RETRO.md](RETRO.md) |
